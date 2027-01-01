@@ -1,0 +1,30 @@
+{
+  "domain": "ftms_treadmill",
+  "name": "FTMS Treadmill",
+  "bluetooth": [
+    {
+      "service_data_uuid": "00001826-0000-1000-8000-00805f9b34fb"
+    },
+    {
+      "service_uuid": "00001826-0000-1000-8000-00805f9b34fb"
+    }
+  ],
+  "codeowners": [
+    "@parvez"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters",
+    "file_upload",
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/parvez/ftms_treadmill",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/parvez/ftms_treadmill/issues",
+  "requirements": [
+    "bleak-retry-connector>=3.5.0"
+  ],
+  "version": "0.1.0"
+}

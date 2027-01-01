@@ -1,0 +1,81 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Add the treadmill \"{name}\"? Home Assistant reads its data over Bluetooth. It never starts, stops or changes the speed of the belt."
+      },
+      "user": {
+        "description": "Choose your treadmill. Turn it on first, and close its phone app.",
+        "data": {
+          "address": "Treadmill"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This treadmill is already set up.",
+      "no_devices_found": "No treadmill found. Turn it on, close its phone app, then try again.",
+      "not_supported": "That Bluetooth device does not say it is a treadmill."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Treadmill routes",
+        "menu_options": {
+          "add_file": "Upload a GPX file",
+          "add_url": "Add a route by URL",
+          "remove": "Remove a route",
+          "location": "Set start position (Home loop)"
+        }
+      },
+      "add_file": {
+        "title": "Upload a GPX route",
+        "description": "Pick a .gpx file. It becomes the active route; you can switch routes from the Route selector.",
+        "data": {
+          "file": "GPX file",
+          "name": "Name (optional)"
+        }
+      },
+      "add_url": {
+        "title": "Add a route by URL",
+        "description": "Paste a direct link to a .gpx file (for example a shared community route).",
+        "data": {
+          "url": "GPX URL",
+          "name": "Name (optional)"
+        }
+      },
+      "remove": {
+        "title": "Remove a route",
+        "data": {
+          "route": "Route"
+        }
+      },
+      "location": {
+        "title": "Start position & shape",
+        "description": "Where the generated Home loop is centred, and its shape, used when no uploaded route is selected.",
+        "data": {
+          "location": "Start",
+          "loop_shape": "Home loop shape"
+        }
+      }
+    },
+    "error": {
+      "invalid_gpx": "That file is not a valid GPX route.",
+      "fetch_failed": "Could not fetch or read a GPX route from that URL."
+    },
+    "abort": {
+      "no_routes": "There are no uploaded routes to remove yet."
+    }
+  },
+  "selector": {
+    "loop_shape": {
+      "options": {
+        "heart": "Heart",
+        "star": "Star",
+        "figure8": "Figure 8",
+        "oval": "Oval"
+      }
+    }
+  }
+}
