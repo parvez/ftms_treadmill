@@ -25,6 +25,8 @@ from . import codec, route as route_builder
 from .const import DOMAIN
 from .routes_store import RouteStore
 
+MAX_GPX_BYTES = 8_000_000
+
 
 def _treadmill(info: BluetoothServiceInfoBleak) -> bool | None:
     """True for a treadmill, False for anything else, None for a fitness
@@ -156,9 +158,13 @@ class TreadmillOptionsFlow(OptionsFlow):
                     url, timeout=aiohttp.ClientTimeout(total=20)
                 ) as resp:
                     resp.raise_for_status()
-                    text = await resp.text()
-                if len(text) > 8_000_000:
-                    raise ValueError("file too large")
+                    # Stop at the limit instead of downloading whatever is there.
+                    raw = bytearray()
+                    async for chunk in resp.content.iter_chunked(65536):
+                        raw += chunk
+                        if len(raw) > MAX_GPX_BYTES:
+                            raise ValueError("file too large")
+                text = raw.decode("utf-8")
                 points = await self.hass.async_add_executor_job(
                     route_builder.points_from_gpx, text
                 )
