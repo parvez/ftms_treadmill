@@ -118,8 +118,8 @@ Stats*, *Treadmill Controls*, or *Treadmill Graphs*.
 
 - Home Assistant 2024.12 or newer.
 - A Bluetooth adapter reachable by Home Assistant (built‑in, USB, or an ESPHome Bluetooth proxy).
-- A treadmill in range that supports FTMS. This is an early version, tested so far with simulated
-  treadmill data, so reports from real treadmills are very welcome.
+- A treadmill in range that supports FTMS. Tested with a treadmill that shows
+  up in Bluetooth as `FS-…`; others may work, and reports are very welcome.
 
 ---
 
