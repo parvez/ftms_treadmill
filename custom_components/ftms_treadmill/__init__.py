@@ -14,7 +14,7 @@ from .const import DOMAIN
 from .coordinator import TreadmillCoordinator
 from .routes_store import RouteStore
 
-CARD_VERSION = "1"  # raise this whenever the card file changes
+CARD_VERSION = "2"  # raise this whenever the card file changes
 CARD_URL = f"/{DOMAIN}/ftms-treadmill-card.js"
 
 PLATFORMS = [

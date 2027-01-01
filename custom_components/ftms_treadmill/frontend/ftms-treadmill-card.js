@@ -612,7 +612,7 @@ class TreadmillCard extends HTMLElement {
           white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .chip .v { font-size: clamp(15px, 4.6vw, 20px); font-weight:800; }
         .chip .u { font-size:11px; color:var(--tm-muted); margin-left:2px; font-weight:500; }
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
           .chips { grid-template-columns:repeat(3,1fr); }
           .ring-wrap { width:88px; height:88px; }
           .foot .hint { display:none; }
