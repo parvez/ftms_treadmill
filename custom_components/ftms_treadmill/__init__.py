@@ -58,7 +58,10 @@ async def _load_route(
     store = RouteStore(hass, entry.entry_id)
     await store.async_load()
     coordinator.route_store = store
-    coordinator.route = route_builder.build_active(hass, entry, store)
+    # A long GPX has many points to measure, so keep it off the event loop.
+    coordinator.route = await hass.async_add_executor_job(
+        route_builder.build_active, hass, entry, store
+    )
 
 
 async def _apply_options(hass: HomeAssistant, entry: ConfigEntry) -> None:

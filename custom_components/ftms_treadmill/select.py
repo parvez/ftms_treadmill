@@ -41,5 +41,7 @@ class TreadmillRouteSelect(TreadmillEntity, SelectEntity):
         record = None if option == HOME_LOOP else store.by_name(option)
         store.set_active(record["id"] if record else None)
         await store.async_save()
-        self.coordinator.route = route_builder.build_active(self.hass, self.entry, store)
+        self.coordinator.route = await self.hass.async_add_executor_job(
+            route_builder.build_active, self.hass, self.entry, store
+        )
         self.coordinator.async_notify()
